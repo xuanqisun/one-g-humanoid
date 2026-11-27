@@ -71,18 +71,79 @@ const methods = {
   }
 };
 
+const headsetControllers = {zh: 'PICO 头显与双手柄', en: 'PICO headset and controllers'};
+const inHousePlanner = {zh: '自研规划器', en: 'In-house planner'};
+const fullBodyInput = {zh: '头显、双手柄与脚踝追踪器', en: 'Headset, controllers and ankle trackers'};
+const fullBodyControl = {zh: '全身遥操', en: 'Whole-body teleoperation'};
+const dualModeInput = {zh: '手柄或手部追踪', en: 'Controllers or hand tracking'};
+
 const demos = [
-  {video:'wholebody-kick.mp4',poster:'kick-poster.jpg',kind:'real',title:{zh:'动态踢腿',en:'Dynamic kick'},detail:{zh:'G1 · 全身遥操 · 12 秒',en:'G1 · Whole-body control · 12 s'}},
-  {video:'wholebody-pick.mp4',poster:'pick-poster.jpg',kind:'real',title:{zh:'俯身抓取',en:'Bend & grasp'},detail:{zh:'G1 · 全身遥操 · 19 秒',en:'G1 · Whole-body control · 19 s'}},
-  {video:'camera-teleop.mp4',poster:'camera-poster.jpg',kind:'real',title:{zh:'单目视觉遥操',en:'Single-camera control'},detail:{zh:'G1 · 无穿戴输入 · 26 秒',en:'G1 · No wearables · 26 s'}},
-  {video:'headset-hand-interaction.mp4',poster:'headset-hand-interaction-poster.jpg',kind:'simulation',title:{zh:'手部追踪与手柄交互',en:'Hand tracking & controllers'},detail:{zh:'第一人称 · 双模式交互 · 97 秒',en:'First person · Dual-mode interaction · 97 s'}},
-  {video:'dance-video-motion.mp4',poster:'dance-video-motion-poster.jpg',kind:'real',portrait:true,title:{zh:'视频动作复现',en:'Motion from video'},detail:{zh:'G1 · 舞蹈动作复现 · 16 秒',en:'G1 · Dance motion recreation · 16 s'}},
-  {video:'music-motion.mp4',poster:'music-motion-poster.jpg',kind:'simulation',title:{zh:'音乐驱动动作',en:'Motion from music'},detail:{zh:'G1 · 音乐输入 · 48 秒',en:'G1 · Music input · 48 s'}},
-  {video:'headset-only-teleop.mp4',poster:'headset-only-poster.jpg',kind:'simulation',title:{zh:'头显手势与灵巧手',en:'Headset gestures & dexterous hands'},detail:{zh:'夹爪 / 灵巧手 · 64 秒',en:'Grippers / dexterous hands · 64 s'}},
-  {video:'wholebody-balance.mp4',poster:'balance-poster.jpg',kind:'real',title:{zh:'单脚平衡',en:'Single-leg balance'},detail:{zh:'G1 · 姿态跟踪 · 15 秒',en:'G1 · Pose tracking · 15 s'}},
-  {video:'dual-mode-real.mp4',poster:'dual-mode-real.jpg',kind:'real',portrait:true,title:{zh:'三点遥操',en:'Three-point control'},detail:{zh:'G1 · 手柄 / 手部追踪 · 140 秒',en:'G1 · Controllers / hand tracking · 140 s'}},
-  {video:'x2-morphmimic.mp4',poster:'x2-morphmimic.jpg',kind:'simulation',title:{zh:'X2 动作跟踪',en:'X2 motion tracking'},detail:{zh:'X2 · MorphMimic',en:'X2 · MorphMimic'}}
+  {
+    video: 'joystick-x2.mp4', poster: 'joystick-x2.jpg', kind: 'simulation', silent: true,
+    title: {zh: 'X2 三点遥操作', en: 'X2 three-point teleoperation'},
+    model: 'X2', input: headsetControllers, control: inHousePlanner
+  },
+  {
+    video: 'joystick-h2.mp4', poster: 'joystick-h2.jpg', kind: 'simulation', silent: true,
+    title: {zh: 'H2 三点遥操作', en: 'H2 three-point teleoperation'},
+    model: 'H2', input: headsetControllers, control: inHousePlanner
+  },
+  {
+    video: 'wholebody-kick.mp4', poster: 'kick-poster.jpg', kind: 'real',
+    title: {zh: '动态踢腿', en: 'Dynamic kick'},
+    model: 'G1', input: fullBodyInput, control: fullBodyControl
+  },
+  {
+    video: 'wholebody-pick.mp4', poster: 'pick-poster.jpg', kind: 'real',
+    title: {zh: '俯身抓取', en: 'Bend & grasp'},
+    model: 'G1', input: fullBodyInput, control: fullBodyControl
+  },
+  {
+    video: 'camera-teleop.mp4', poster: 'camera-poster.jpg', kind: 'real',
+    title: {zh: '单目视觉遥操', en: 'Single-camera control'},
+    model: 'G1', input: {zh: '单目相机', en: 'Monocular camera'},
+    control: {zh: '无穿戴遥操', en: 'Wearable-free teleoperation'}
+  },
+  {
+    video: 'headset-hand-interaction.mp4', poster: 'headset-hand-interaction-poster.jpg', kind: 'simulation',
+    title: {zh: '检修场景', en: 'Inspection and maintenance'},
+    model: 'G1', input: dualModeInput,
+    control: {zh: '第一人称遥操', en: 'First-person teleoperation'}
+  },
+  {
+    video: 'dance-video-motion.mp4', poster: 'dance-video-motion-poster.jpg', kind: 'real', portrait: true,
+    title: {zh: '视频动作复现', en: 'Motion from video'},
+    model: 'G1', input: {zh: '舞蹈视频', en: 'Dance video'},
+    control: {zh: '全身动作复现', en: 'Whole-body motion reproduction'}
+  },
+  {
+    video: 'headset-only-teleop.mp4', poster: 'headset-only-poster.jpg', kind: 'simulation',
+    title: {zh: '头显手势与灵巧手', en: 'Headset gestures & dexterous hands'},
+    model: 'G1', input: {zh: '头显手部追踪', en: 'Headset hand tracking'},
+    control: {zh: '夹爪与灵巧手控制', en: 'Gripper and dexterous hand control'}
+  },
+  {
+    video: 'wholebody-balance.mp4', poster: 'balance-poster.jpg', kind: 'real',
+    title: {zh: '单脚平衡', en: 'Single-leg balance'},
+    model: 'G1', input: fullBodyInput, control: fullBodyControl
+  },
+  {
+    video: 'dual-mode-real.mp4', poster: 'dual-mode-real.jpg', kind: 'real', portrait: true,
+    title: {zh: '双模式三点遥操', en: 'Dual-mode three-point teleoperation'},
+    model: 'G1', input: dualModeInput,
+    control: {zh: '三点遥操', en: 'Three-point teleoperation'}
+  },
+  {
+    video: 'music-motion.mp4', poster: 'music-motion-poster.jpg', kind: 'simulation',
+    title: {zh: '音乐驱动动作', en: 'Motion from music'},
+    model: 'G1', input: {zh: '音乐', en: 'Music'},
+    control: {zh: '节奏跟随', en: 'Beat synchronization'}
+  }
 ];
+
+function demoCaption(demo) {
+  return [demo.model, text(demo.input), text(demo.control)].join(' · ');
+}
 
 function createIcon(name) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -206,6 +267,20 @@ function openDialog(title, node, caption, trigger) {
   $('#media-dialog').showModal();
   $('#dialog-close').focus();
 }
+function openDemo(demo, trigger) {
+  const video = document.createElement('video');
+  const title = text(demo.title);
+  const kind = demo.kind === 'real' ? {zh: '真机', en: 'Real robot'} : {zh: '仿真', en: 'Simulation'};
+  video.src = `assets/videos/${demo.video}`;
+  video.poster = `assets/images/${demo.poster}`;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  if (demo.silent) video.dataset.silent = 'true';
+  video.setAttribute('aria-label', title);
+  openDialog(title, video, `ONE-G · ${text(kind)} · ${demoCaption(demo)}`, trigger);
+  video.play().catch(() => {});
+}
+
 function renderDemos() {
   const filtered = demos.filter(demo => demoFilter==='all' || demo.kind===demoFilter);
   const visible = allDemos ? filtered : filtered.slice(0,6);
@@ -217,9 +292,9 @@ function renderDemos() {
     const status=document.createElement('span');status.className='demo-status';status.textContent=demo.kind==='real'?(language==='zh'?'真机':'REAL ROBOT'):(language==='zh'?'仿真':'SIMULATION');
     button.append(img,play,status);
     const heading=document.createElement('h3');heading.textContent=text(demo.title);
-    const detail=document.createElement('p');detail.textContent=text(demo.detail);
+    const detail=document.createElement('p');detail.textContent=demoCaption(demo);
     article.append(button,heading,detail);
-    button.addEventListener('click',()=>{const video=document.createElement('video');video.src=`assets/videos/${demo.video}`;video.poster=img.src;video.controls=false;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label',text(demo.title));openDialog(text(demo.title),video,`ONE-G · ${status.textContent} · ${text(demo.detail)}`,button);video.play().catch(()=>{});});
+    button.addEventListener('click', () => openDemo(demo, button));
     return article;
   }));
   $('#demo-count').textContent=language==='zh'?`${filtered.length} 段演示`:`${filtered.length} demonstrations`;
@@ -238,7 +313,17 @@ function applyLanguage() {
 $('#language-toggle').addEventListener('click',()=>{language=language==='zh'?'en':'zh';try{localStorage.setItem('one-g-language',language);}catch{}applyLanguage();});
 $$('[data-mode]').forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
 $$('[data-tech]').forEach(button=>button.addEventListener('click',()=>setMethod(button.dataset.tech)));
-$$('[data-transfer]').forEach(button=>button.addEventListener('click',()=>setTransfer(button.dataset.transfer)));
+function selectLinkedTransfer() {
+  const tab = document.getElementById(location.hash.slice(1));
+  if (tab?.dataset.transfer) setTransfer(tab.dataset.transfer);
+}
+$$('[data-transfer]').forEach(button => button.addEventListener('click', () => {
+  if (document.getElementById(location.hash.slice(1))?.dataset.transfer) {
+    history.replaceState(history.state, '', `#${button.id}`);
+  }
+  setTransfer(button.dataset.transfer);
+}));
+window.addEventListener('hashchange', selectLinkedTransfer);
 $$('.motion-playback').forEach(button=>button.addEventListener('click',()=>{
   const gallery=button.closest('.motion-showcase');
   const state=motionStates.get(gallery.id);
@@ -366,5 +451,6 @@ const visibilityObserver=new IntersectionObserver(entries=>entries.forEach(entry
 $$('video').forEach(video=>visibilityObserver.observe(video));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$$('video').forEach(video=>video.pause());else syncMotionPlayback();});
 const trainingView = createTrainingView($('#learning'), trainingCurves);
+selectLinkedTransfer();
 applyLanguage();
 new ResizeObserver(sizeTeleopCopy).observe($('.teleop-copy'));

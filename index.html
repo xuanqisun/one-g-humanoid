@@ -11,10 +11,10 @@
   <meta property="og:image" content="https://xuanqisun.github.io/one-g-humanoid/assets/images/pick-poster.jpg">
   <title>ONE-G · 人形机器人运动控制</title>
   <link rel="icon" type="image/svg+xml" href="assets/brand/one-g-symbol.svg">
-  <link rel="stylesheet" href="styles.css?v=20261113-vector-brand">
+  <link rel="stylesheet" href="styles.css?v=20261127-demo-library">
   <script src="assets/data/training-curves.js?v=20261113-curves-merged" defer></script>
   <script src="training.js?v=20261113-curves-merged" defer></script>
-  <script src="script.js?v=20261113-unified-demos" defer></script>
+  <script src="script.js?v=20261127-demo-inputs" defer></script>
 </head>
 <body>
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -117,13 +117,23 @@
         <div class="motion-showcase" id="transfer-showcase">
           <div class="motion-toolbar">
             <div class="motion-tabs" role="tablist" aria-label="Simulation methods">
-              <button id="transfer-morph" type="button" role="tab" aria-controls="transfer-morph-panel" aria-selected="true" data-transfer="morph">MorphMimic</button>
-              <button id="transfer-sonic" type="button" role="tab" aria-controls="transfer-sonic-panel" aria-selected="false" tabindex="-1" data-transfer="sonic">Any2Any × SONIC</button>
+              <button id="five-point-tracking" type="button" role="tab" aria-controls="transfer-five-point-panel" aria-selected="true" data-transfer="five-point" data-en="Shared five-point tracking across robots">多机型共享五点跟踪</button>
+              <button id="transfer-morph" type="button" role="tab" aria-controls="transfer-morph-panel" aria-selected="false" tabindex="-1" data-transfer="morph">MorphMimic</button>
               <button id="transfer-super" type="button" role="tab" aria-controls="transfer-super-panel" aria-selected="false" tabindex="-1" data-transfer="super">SuperMimic</button>
+              <button id="transfer-sonic" type="button" role="tab" aria-controls="transfer-sonic-panel" aria-selected="false" tabindex="-1" data-transfer="sonic">Any2Any × SONIC</button>
             </div>
             <button class="motion-playback" type="button" aria-label="暂停这组演示"><svg class="icon motion-control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-pause"/></svg><span class="motion-control-label">暂停</span></button>
           </div>
-          <div id="transfer-morph-panel" class="motion-panel" role="tabpanel" aria-labelledby="transfer-morph">
+          <div id="transfer-five-point-panel" class="motion-panel" role="tabpanel" aria-labelledby="five-point-tracking">
+            <figure class="motion-item five-point-film" data-motion-source="多机型共享五点跟踪 · 宇树 H2、宇树 G1、智元 X2" data-motion-source-en="Shared five-point tracking across robots · Unitree H2, Unitree G1, AGIBOT X2" data-motion-environment="physics">
+              <button class="motion-open" type="button" aria-label="放大播放多机型共享五点跟踪的仿真演示">
+                <video data-gallery="transfer-showcase" data-src="assets/videos/five-point-shared.mp4" poster="assets/images/five-point-shared.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="motion-expand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#icon-expand"/></svg></span>
+              </button>
+            </figure>
+            <div class="motion-footer motion-method-footer"><button class="text-link route-link" data-route="morphmimic"><span data-en="MorphMimic method">MorphMimic 技术路线</span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-nodes"/></svg></button></div>
+          </div>
+          <div id="transfer-morph-panel" class="motion-panel" role="tabpanel" aria-labelledby="transfer-morph" hidden>
             <div class="motion-robot-group" aria-labelledby="morph-x2-heading">
               <div class="motion-robot-heading"><h3 id="morph-x2-heading" data-en="AGIBOT X2">智元 X2</h3><p data-en="ONE-G physics simulation">ONE-G 真实物理仿真</p></div>
               <div class="motion-stage">
